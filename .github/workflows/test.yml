@@ -1,0 +1,38 @@
+name: Kiem thu tu dong
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cài thư viện
+        run: |
+          pip install -r requirements.txt
+          playwright install --with-deps chromium
+      - name: Unit Test (của TV3)
+        run: |
+          if ls tests/unit/test_*.py >/dev/null 2>&1; then
+            pytest tests/unit --cov=src --cov-branch --cov-report=term --cov-report=xml
+          else
+            echo "Chua co unit test"
+          fi
+      - name: Kiểm thử giao diện
+        run: pytest tests/e2e --tracing=retain-on-failure --screenshot=only-on-failure --junitxml=reports/e2e.xml
+      - name: Lưu minh chứng
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ket-qua-kiem-thu
+          path: |
+            reports/
+            test-results/
+            coverage.xml
