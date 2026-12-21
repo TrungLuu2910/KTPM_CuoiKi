@@ -2,6 +2,8 @@ from pages.header import Header
 
 BACKPACK = "sauce-labs-backpack"
 BIKE_LIGHT = "sauce-labs-bike-light"
+ONESIE = "sauce-labs-onesie"
+FLEECE = "sauce-labs-fleece-jacket"
 
 
 class InventoryPage(Header):
@@ -20,6 +22,16 @@ class InventoryPage(Header):
 
     def remove(self, slug):
         self.page.get_by_test_id(f"remove-{slug}").click()
+
+    def add_all(self, except_slug=None):
+        ids = [b.get_attribute("data-test") for b in self.add_buttons.all()]
+        for data_test in ids:
+            if except_slug and data_test == f"add-to-cart-{except_slug}":
+                continue
+            self.page.get_by_test_id(data_test).click()
+
+    def open_detail(self, name):
+        self.names.filter(has_text=name).first.click()
 
     def sort(self, value):
         """value: az, za, lohi, hilo"""

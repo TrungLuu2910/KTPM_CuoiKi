@@ -52,6 +52,9 @@ jobs:
           pytest tests/e2e --browser ${{ matrix.browser }}
           --tracing retain-on-failure --screenshot only-on-failure
           --junitxml reports/e2e-${{ matrix.browser }}.xml
+      - name: Tổng hợp kết quả theo mã TC
+        if: always()
+        run: python tools/tc_report.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
