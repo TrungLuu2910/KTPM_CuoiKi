@@ -133,6 +133,10 @@ def test_R02_4_id_o_hai_bien_hop_le(inventory, page, item_id, name):
     expect(page.get_by_test_id("inventory-item-name")).to_have_text(name)
 
 
+@pytest.mark.xfail(
+    reason="Swag Labs van hien nut add-to-cart voi ID san pham ngoai pham vi",
+    strict=False,
+)
 @pytest.mark.parametrize(
     "item_id",
     [pytest.param(-1, marks=tc("TC_SP_14")), pytest.param(6, marks=tc("TC_SP_15"))],

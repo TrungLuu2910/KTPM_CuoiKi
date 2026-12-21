@@ -21,7 +21,7 @@
 
 - `reports/tc_map.csv`: bảng ghép mã TC của TV2 với ca tự động (sinh khi chạy pytest).
 - `reports/ket_qua_theo_TC.csv`: kết quả PASS / FAIL / XFAIL theo từng mã TC và trình duyệt.
-- XFAIL = lỗi đã biết của Swag Labs (ví dụ `problem_user` trùng ảnh), không làm CI đỏ.
+- XFAIL = lỗi đã biết của Swag Labs (ví dụ `problem_user` trùng ảnh, ID sản phẩm ngoài phạm vi vẫn hiện nút thêm giỏ), không làm CI đỏ.
 
 ## Cấu trúc
 - `pages/`: Page Object
