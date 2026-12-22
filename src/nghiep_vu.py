@@ -4,7 +4,7 @@ from decimal import Decimal, ROUND_HALF_UP
 
 TAI_KHOAN = ("standard_user", "problem_user", "performance_glitch_user", "locked_out_user")
 MAT_KHAU = "secret_sauce"
-THUE = Decimal("0.10")
+THUE = Decimal("0.08")
 
 ERR_USER = "Epic sadface: Username is required"
 ERR_PASS = "Epic sadface: Password is required"
