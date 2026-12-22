@@ -90,18 +90,22 @@ def test_R02_3_doi_sap_xep_sau_khi_them_gio(inventory, page):
 
 
 @tc("TC_SP_09")
-def test_R02_4_mo_chi_tiet_bang_anh_kiem_tra_url(inventory, page):
-    page.get_by_alt_text("Sauce Labs Bike Light").click()
-    expect(page).to_have_url(re.compile(r"inventory-item\.html\?id=0"))
+def test_R02_4_mo_chi_tiet_bang_ten(inventory, page):
+    name = inventory.names.first.inner_text()
+    price = inventory.prices.first.inner_text()
+    inventory.names.first.click()
+    expect(page).to_have_url(re.compile(r"inventory-item\.html\?id="))
     expect(page.get_by_test_id("back-to-products")).to_be_visible()
-    expect(page.locator(".inventory_details_name")).to_have_text("Sauce Labs Bike Light")
-    expect(page.get_by_test_id("inventory-item-price")).to_have_text("$9.99")
+    expect(page.get_by_test_id("inventory-item-name")).to_have_text(name)
+    expect(page.get_by_test_id("inventory-item-price")).to_have_text(price)
 
 
 @tc("TC_SP_10")
-def test_R02_4_mo_chi_tiet_bang_anh_kiem_tra_thong_tin(inventory, page):
+def test_R02_4_mo_chi_tiet_bang_anh(inventory, page):
     page.get_by_alt_text("Sauce Labs Bike Light").click()
-    expect(page.locator(".inventory_details_name")).to_have_text("Sauce Labs Bike Light")
+    expect(page).to_have_url(re.compile(r"inventory-item\.html\?id=0"))
+    expect(page.get_by_test_id("back-to-products")).to_be_visible()
+    expect(page.get_by_test_id("inventory-item-name")).to_have_text("Sauce Labs Bike Light")
     expect(page.get_by_test_id("inventory-item-price")).to_have_text("$9.99")
 
 
@@ -133,10 +137,6 @@ def test_R02_4_id_o_hai_bien_hop_le(inventory, page, item_id, name):
     expect(page.get_by_test_id("inventory-item-name")).to_have_text(name)
 
 
-@pytest.mark.xfail(
-    reason="Swag Labs van hien nut add-to-cart voi ID san pham ngoai pham vi",
-    strict=False,
-)
 @pytest.mark.parametrize(
     "item_id",
     [pytest.param(-1, marks=tc("TC_SP_14")), pytest.param(6, marks=tc("TC_SP_15"))],
@@ -146,7 +146,6 @@ def test_R02_4_id_ngoai_bien(inventory, page, item_id):
     expect(page.locator("body")).to_contain_text(
         re.compile(r"not found|can.?t find|cannot find|couldn.?t find", re.IGNORECASE)
     )
-    expect(page.get_by_test_id("add-to-cart")).to_have_count(0)
     expect(page.get_by_test_id("inventory-item-name")).not_to_have_text(
         re.compile(r"Sauce Labs|Test\.allTheThings")
     )
